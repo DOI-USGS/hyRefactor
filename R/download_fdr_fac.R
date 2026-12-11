@@ -135,8 +135,11 @@ download_elev <- function(product, out_dir, regions = NULL) {
     if(!file.exists(out_fi)) {
       RETRY("GET", url, write_disk(out_fi), progress())
       
-      system(paste0("7z -y -o", path.expand(out_dir), " x ", 
-                    path.expand(out_fi)), intern = TRUE)
+      # each path is quoted so a space or shell character in out_dir stays
+      # inside one argument
+      system(paste("7z -y",
+                   shQuote(paste0("-o", normalizePath(out_dir, winslash = "/"))),
+                   "x", shQuote(path.expand(out_fi))), intern = TRUE)
     }
   }
 }
