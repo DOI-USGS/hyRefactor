@@ -14,7 +14,6 @@ data-raw
 ^\.ccache$
 ^\.github$
 ^tic\.R$
-Dockerfile
 v0.4.8_coverage.html
 ^README\.Rmd$
 ^_pkgdown\.yml$
